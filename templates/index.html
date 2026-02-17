@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Churn Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-icon">🏦</div>
+      <h1>Customer Churn Predictor</h1>
+      <p class="subtitle">Powered by Bagging Classifier (Scikit-learn)</p>
+    </header>
+
+    <!-- Form Card -->
+    <div class="card">
+      <h2 class="card-title">Enter Customer Details</h2>
+
+      <form method="POST" action="/" class="form">
+
+        <div class="form-grid">
+
+          <!-- Credit Score -->
+          <div class="form-group">
+            <label for="credit_score">💳 Credit Score</label>
+            <input
+              type="number" id="credit_score" name="credit_score"
+              placeholder="e.g. 650" min="300" max="900" required
+            />
+            <span class="hint">Range: 300 – 900</span>
+          </div>
+
+          <!-- Age -->
+          <div class="form-group">
+            <label for="age">🎂 Age</label>
+            <input
+              type="number" id="age" name="age"
+              placeholder="e.g. 35" min="18" max="100" required
+            />
+            <span class="hint">Range: 18 – 100</span>
+          </div>
+
+          <!-- Tenure -->
+          <div class="form-group">
+            <label for="tenure">📅 Tenure (Years)</label>
+            <input
+              type="number" id="tenure" name="tenure"
+              placeholder="e.g. 5" min="0" max="10" required
+            />
+            <span class="hint">Years as customer: 0 – 10</span>
+          </div>
+
+          <!-- Balance -->
+          <div class="form-group">
+            <label for="balance">💰 Account Balance ($)</label>
+            <input
+              type="number" id="balance" name="balance"
+              placeholder="e.g. 75000" min="0" step="0.01" required
+            />
+            <span class="hint">Current account balance</span>
+          </div>
+
+          <!-- Number of Products -->
+          <div class="form-group">
+            <label for="num_products">📦 Number of Products</label>
+            <input
+              type="number" id="num_products" name="num_products"
+              placeholder="e.g. 2" min="1" max="4" required
+            />
+            <span class="hint">Products held: 1 – 4</span>
+          </div>
+
+          <!-- Is Active Member -->
+          <div class="form-group">
+            <label for="is_active_member">🏃 Is Active Member?</label>
+            <select id="is_active_member" name="is_active_member" required>
+              <option value="" disabled selected>Select...</option>
+              <option value="1">Yes (Active)</option>
+              <option value="0">No (Inactive)</option>
+            </select>
+            <span class="hint">Is the customer currently active?</span>
+          </div>
+
+        </div><!-- end form-grid -->
+
+        <button type="submit" class="btn-predict">🔍 Predict Churn</button>
+
+      </form>
+    </div><!-- end card -->
+
+    <!-- Error Message -->
+    {% if error %}
+    <div class="alert alert-error">
+      ⚠️ {{ error }}
+    </div>
+    {% endif %}
+
+    <!-- Result Card -->
+    {% if prediction is not none %}
+    <div class="result-card {% if 'Yes' in prediction %}result-churn{% else %}result-safe{% endif %}">
+      <h2>Prediction Result</h2>
+      <div class="result-row">
+        <span class="result-label">Will Customer Churn?</span>
+        <span class="result-value">{{ prediction }}</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Churn Probability</span>
+        <span class="result-value">{{ probability }}%</span>
+      </div>
+
+      <!-- Probability bar -->
+      <div class="prob-bar-wrapper">
+        <div class="prob-bar" style="width: {{ probability }}%;">
+          {{ probability }}%
+        </div>
+      </div>
+
+      <p class="result-note">
+        {% if 'Yes' in prediction %}
+          ⚠️ This customer is at <strong>high risk</strong> of churning. Consider a retention offer.
+        {% else %}
+          ✅ This customer is <strong>likely to stay</strong>. Keep up the good service!
+        {% endif %}
+      </p>
+    </div>
+    {% endif %}
+
+    <!-- Info Section -->
+    <div class="info-section">
+      <h3>ℹ️ About This Model</h3>
+      <p>
+        This app uses a <strong>Bagging Classifier</strong> — an ensemble method that trains
+        100 Decision Trees on random subsets of data and aggregates their votes.
+        It achieves <strong>~89% accuracy</strong> on test data.
+      </p>
+      <h4>Sample Test Values:</h4>
+      <table class="sample-table">
+        <thead>
+          <tr>
+            <th>Credit Score</th><th>Age</th><th>Tenure</th>
+            <th>Balance</th><th>Products</th><th>Active</th><th>Expected</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>450</td><td>60</td><td>1</td>
+            <td>$120,000</td><td>3</td><td>No</td>
+            <td class="churn-yes">Likely Churn</td>
+          </tr>
+          <tr>
+            <td>750</td><td>30</td><td>7</td>
+            <td>$50,000</td><td>2</td><td>Yes</td>
+            <td class="churn-no">Likely Stay</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="footer">
+      Built with Flask + Scikit-learn &nbsp;|&nbsp; Bagging Classifier ML Model
+    </footer>
+
+  </div><!-- end container -->
+
+</body>
+</html>

@@ -1,0 +1,312 @@
+/* ===================================================
+   style.css - Customer Churn Predictor Styles
+   Clean, professional, mobile-friendly design
+   =================================================== */
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+  padding: 30px 16px;
+  color: #e0e0e0;
+}
+
+/* --- Main Container --- */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* --- Header --- */
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.header-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.header h1 {
+  font-size: 2rem;
+  color: #e2c275;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #a0aec0;
+  margin-top: 6px;
+}
+
+/* --- Card (Form) --- */
+.card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 32px;
+  backdrop-filter: blur(10px);
+  margin-bottom: 24px;
+}
+
+.card-title {
+  font-size: 1.15rem;
+  color: #e2c275;
+  margin-bottom: 24px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(226, 194, 117, 0.3);
+  padding-bottom: 12px;
+}
+
+/* --- Form Grid --- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Form Group --- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #cbd5e0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  color: #ffffff;
+  transition: border-color 0.2s, background 0.2s;
+  outline: none;
+  width: 100%;
+}
+
+.form-group input::placeholder {
+  color: #718096;
+}
+
+.form-group select option {
+  background: #1a1a2e;
+  color: #e0e0e0;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #e2c275;
+  background: rgba(226, 194, 117, 0.08);
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: #718096;
+}
+
+/* --- Submit Button --- */
+.btn-predict {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #e2c275, #c9a84c);
+  color: #1a1a2e;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-predict:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(226, 194, 117, 0.4);
+}
+
+.btn-predict:active {
+  transform: translateY(0);
+}
+
+/* --- Alert / Error --- */
+.alert {
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.alert-error {
+  background: rgba(229, 62, 62, 0.15);
+  border: 1px solid rgba(229, 62, 62, 0.4);
+  color: #fc8181;
+}
+
+/* --- Result Card --- */
+.result-card {
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  border: 1px solid;
+}
+
+.result-churn {
+  background: rgba(229, 62, 62, 0.12);
+  border-color: rgba(229, 62, 62, 0.4);
+}
+
+.result-safe {
+  background: rgba(56, 161, 105, 0.12);
+  border-color: rgba(56, 161, 105, 0.4);
+}
+
+.result-card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: #e2c275;
+  border-bottom: 1px solid rgba(226, 194, 117, 0.2);
+  padding-bottom: 10px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.result-label {
+  font-size: 0.9rem;
+  color: #a0aec0;
+  font-weight: 500;
+}
+
+.result-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* --- Probability Bar --- */
+.prob-bar-wrapper {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  height: 24px;
+  margin: 16px 0;
+}
+
+.prob-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #e2c275, #e53e3e);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  min-width: 40px;
+  transition: width 0.6s ease;
+}
+
+.result-note {
+  font-size: 0.9rem;
+  color: #cbd5e0;
+  margin-top: 14px;
+  line-height: 1.5;
+}
+
+/* --- Info Section --- */
+.info-section {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+
+.info-section h3 {
+  color: #e2c275;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.info-section p {
+  font-size: 0.88rem;
+  color: #a0aec0;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.info-section h4 {
+  font-size: 0.85rem;
+  color: #cbd5e0;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* --- Sample Table --- */
+.sample-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.sample-table th {
+  background: rgba(226, 194, 117, 0.15);
+  color: #e2c275;
+  padding: 8px 10px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.sample-table td {
+  padding: 8px 10px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #cbd5e0;
+}
+
+.sample-table tr:hover td {
+  background: rgba(255,255,255,0.04);
+}
+
+.churn-yes { color: #fc8181; font-weight: 600; }
+.churn-no  { color: #68d391; font-weight: 600; }
+
+/* --- Footer --- */
+.footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.8rem;
+  color: #4a5568;
+}

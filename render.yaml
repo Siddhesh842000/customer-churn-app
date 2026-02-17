@@ -1,0 +1,12 @@
+# render.yaml - Render Deployment Configuration
+# Deploy this project to https://render.com for free hosting
+
+services:
+  - type: web
+    name: customer-churn-predictor
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python train.py
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
